@@ -1,3 +1,4 @@
+import { config } from "../config/config";
 import { Page } from "playwright";
 import { handleLogin } from "./AuthService";
 import { ensureWorkspaceSelected } from "./WorkspaceService";
@@ -31,9 +32,9 @@ export async function navigateToTimesheet(page: Page) {
   console.log("Navigating to timesheet...");
 
   for (let i = 0; i < 3; i++) {
-    await page.evaluate(() => {
-      window.location.hash = "#/timesheet";
-    });
+    await page.evaluate((path) => {
+      window.location.hash = path;
+    }, config.paths.timesheet);
 
     try {
       await page.waitForSelector(".sign-time", { timeout: 10000 });
@@ -48,12 +49,12 @@ export async function navigateToTimesheet(page: Page) {
 }
 
 export async function captureSession(page: Page) {
-  await page.goto("https://1-thing.in", {
+  await page.goto(config.baseUrl, {
     waitUntil: "commit",
     timeout: 60000
   });
 
-  await page.waitForLoadState("domcontentloaded").catch(() => {});
+  await page.waitForLoadState("domcontentloaded").catch(() => { });
 
   await waitForDashboard(page);
 

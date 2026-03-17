@@ -1,4 +1,5 @@
 import { launchBrowser } from "./browser/BrowserManager";
+import { config } from "./config/config";
 import { captureSession, waitForDashboard } from "./modules/SessionTracker";
 import { openWorklogForm } from "./modules/WorklogService";
 
@@ -9,7 +10,10 @@ import { openWorklogForm } from "./modules/WorklogService";
     if (!storageExists) {
       console.log("No session found. Please login manually...");
 
-      await page.goto("https://1-thing.in");
+      await page.goto(config.baseUrl, {
+        waitUntil: "domcontentloaded"
+      });
+
 
       // wait properly for login completion
       await waitForDashboard(page);

@@ -1,6 +1,11 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
 export const config = {
-  url: "https://1-thing.in/#/timesheet",
-  selectors: {
-    signInTime: ".sign-time span"
+  baseUrl: process.env.BASE_URL!,
+  paths: {
+    timesheet: process.env.TIMESHEET_PATH!,
+    schedule: process.env.SCHEDULE_PATH!
   }
 };
